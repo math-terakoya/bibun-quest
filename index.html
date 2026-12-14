@@ -393,6 +393,8 @@ sup.ex { font-size: 0.68em; vertical-align: 0.62em; line-height: 0; margin-left:
 #game.tblq #problem .expr.exam { font-size: 26px; }
 @media (max-width: 360px) { #game.tblq #problem .expr { font-size: 34px; } #game.tblq #problem .expr.long { font-size: 29px; } #game.tblq #problem .expr.exam { font-size: 20px; } }
 #tbl.rev .jtnote { display: none; }
+#game.nofig #problem .expr.exam.exl { font-size: 20px; line-height: 1.55; }
+@media (max-width: 360px) { #game.nofig #problem .expr.exam.exl { font-size: 17px; } }
 .prm { font-family: 'Times New Roman', 'Hiragino Mincho ProN', serif; font-size: 1.35em; line-height: 0; font-weight: bold; margin: 0 0.04em 0 0.02em; }
 </style>
 </head>
@@ -657,38 +659,38 @@ function makeOptions(q, rng) {
 // ---------- 問題の 文：[ラベル, 短い 言い方]、問題集の ことば、式 ----------
 const STEPS = ['wCoef', 'sKei'];
 const heiFrac = q => fr(q.q + ' − ' + q.p, q.b + ' − ' + q.a);
-const heiHead = q => '関数 y ＝ ' + FN[q.fi][0] + ' に おいて、x の 値が ' + q.a + ' から ' + q.b + ' まで 変わる ときの 平均変化率';
+const heiHead = q => '関数 y ＝ ' + FN[q.fi][0] + ' に おいて、\nx の 値が ' + q.a + ' から ' + q.b + ' まで\n変わる ときの\n平均変化率';   // 問題集の ことばは 切る 所を \n で 決めて 書く（先生 12-14）
 function texts(q) {
   const m = q.mode, two = q.st === 2;
-  if (m === 'hShiki') { const e = 'x が ' + q.a + ' から ' + q.b + ' まで\ny は ' + q.p + ' から ' + q.q + ' まで'; return [['▼ 平均変化率の 式は？', e], [heiHead(q) + 'を 表す 式は どれか。\n（x ＝ ' + q.a + ' の とき y ＝ ' + q.p + '、x ＝ ' + q.b + ' の とき y ＝ ' + q.q + '）'], e]; }
+  if (m === 'hShiki') { const e = 'x が ' + q.a + ' から ' + q.b + ' まで\ny は ' + q.p + ' から ' + q.q + ' まで'; return [['▼ 平均変化率の 式は？', e], [heiHead(q) + 'を\n表す 式は どれか。\n（x ＝ ' + q.a + ' の とき y ＝ ' + q.p + '、\nx ＝ ' + q.b + ' の とき y ＝ ' + q.q + '）'], e]; }
   if (m === 'hVal') { const e = '平均変化率 ＝ ' + fr(q.q - q.p, q.d) + ' ＝ □'; return [['▼ 平均変化率の 値は？', e], [heiHead(q) + 'を 求めよ。\n（' + heiFrac(q) + ' ＝ ' + fr(q.q - q.p, q.d) + '）'], e]; }
-  if (m === 'hTen') { const e = 'y ＝ ' + FN[q.fi][0] + '\nx が ' + q.a + ' から ' + q.b + ' まで'; return [['▼ 平均変化率は どの 2点の 傾き？', e], [heiHead(q) + 'は、グラフ上の どの 2点を 通る 直線の 傾きか。'], e]; }
-  if (m === 'hH') { const e = 'x が ' + q.a + ' から ' + q.a + ' ＋ h まで 変わる\nx の 変化量は □'; return [['▼ x の 変化量は？', e], ['x の 値が ' + q.a + ' から ' + q.a + ' ＋ h まで 変わる とき、x の 変化量を 求めよ。'], e]; }
-  if (m === 'kLim') { const x = q.a + ' ＋ ' + (q.b === 1 ? '' : q.b) + 'h', e = 'h を 0 に 近づけると\n' + x + ' は □ に 近づく'; return [['▼ 何に 近づく？', e], ['h を 0 に 限りなく 近づける とき、' + x + ' が 近づく 値を 求めよ。'], e]; }
-  if (m === 'kImi') { const e = fp(q.a) + ' は、y ＝ f(x) の\nグラフの 何？'; return [['▼ ' + fp(q.a) + ' の 意味は？', e], ['関数 f(x) の x ＝ ' + q.a + ' に おける 微分係数 ' + fp(q.a) + ' は、曲線 y ＝ f(x) の 何を 表すか。'], e]; }
-  if (m === 'kKigo') { const e = 'x ＝ ' + q.a + ' に おける 微分係数\n記号で 書くと □'; return [['▼ 記号は？', e], ['関数 f(x) の x ＝ ' + q.a + ' に おける 微分係数を 表す 記号は どれか。'], e]; }
-  if (m === 'kNamae') { const e = '平均変化率 ' + q.a + ' ＋ h で\nh を 0 に 近づけた 値 ' + q.a; return [['▼ この 値を 何と いう？', e], ['平均変化率 ' + q.a + ' ＋ h に おいて、h を 0 に 限りなく 近づけた ときの 値 ' + q.a + ' を 何と いうか。'], e]; }
-  if (m === 'bDan') { const e = xp(q.n) + ' を 微分する\n' + (q.w === 0 ? '前に 出す 数は □' : '指数は □ に なる'); return [['▼ ' + (q.w === 0 ? '前に 出す 数は？' : '指数は？'), e], [xp(q.n) + ' を 微分する とき、' + (q.w === 0 ? 'x の 前に 出す 数を 求めよ。' : '微分した あとの x の 指数を 求めよ。')], e]; }
-  if (m === 'bPow' || m === 'bOne') { const x = m === 'bOne' ? 'x' : xp(q.n), e = D(x) + ' ＝ □'; return [['▼ 微分すると？', e], ['関数 y ＝ ' + x + ' を 微分せよ。'], e]; }
-  if (m === 'bGyaku') { const e = '微分すると ' + tm(q.n, q.n - 1) + ' に なるのは？'; return [['▼ もとの 式は？', e], ['微分すると ' + tm(q.n, q.n - 1) + ' に なる 関数は どれか。'], e]; }
-  if (m === 'wConst') { const e = D(q.c) + ' ＝ □'; return [['▼ 定数を 微分すると？', e], ['関数 y ＝ ' + q.c + ' を 微分せよ。'], e]; }
-  if (m === 'wLin') { const e = D(q.a + 'x') + ' ＝ □'; return [['▼ 微分すると？', e], ['関数 y ＝ ' + q.a + 'x を 微分せよ。'], e]; }
+  if (m === 'hTen') { const e = 'y ＝ ' + FN[q.fi][0] + '\nx が ' + q.a + ' から ' + q.b + ' まで'; return [['▼ 平均変化率は どの 2点の 傾き？', e], [heiHead(q) + 'は、\nグラフ上の どの 2点を\n通る 直線の 傾きか。'], e]; }
+  if (m === 'hH') { const e = 'x が ' + q.a + ' から ' + q.a + ' ＋ h まで 変わる\nx の 変化量は □'; return [['▼ x の 変化量は？', e], ['x の 値が ' + q.a + ' から\n' + q.a + ' ＋ h まで 変わる とき、\nx の 変化量を 求めよ。'], e]; }
+  if (m === 'kLim') { const x = q.a + ' ＋ ' + (q.b === 1 ? '' : q.b) + 'h', e = 'h を 0 に 近づけると\n' + x + ' は □ に 近づく'; return [['▼ 何に 近づく？', e], ['h を 0 に 限りなく\n近づける とき、' + x + ' が\n近づく 値を 求めよ。'], e]; }
+  if (m === 'kImi') { const e = fp(q.a) + ' は、y ＝ f(x) の\nグラフの 何？'; return [['▼ ' + fp(q.a) + ' の 意味は？', e], ['関数 f(x) の x ＝ ' + q.a + ' に おける\n微分係数 ' + fp(q.a) + ' は、\n曲線 y ＝ f(x) の\n何を 表すか。'], e]; }
+  if (m === 'kKigo') { const e = 'x ＝ ' + q.a + ' に おける 微分係数\n記号で 書くと □'; return [['▼ 記号は？', e], ['関数 f(x) の x ＝ ' + q.a + ' に おける\n微分係数を 表す\n記号は どれか。'], e]; }
+  if (m === 'kNamae') { const e = '平均変化率 ' + q.a + ' ＋ h で\nh を 0 に 近づけた 値 ' + q.a; return [['▼ この 値を 何と いう？', e], ['平均変化率 ' + q.a + ' ＋ h に おいて、\nh を 0 に 限りなく\n近づけた ときの 値 ' + q.a + ' を\n何と いうか。'], e]; }
+  if (m === 'bDan') { const e = xp(q.n) + ' を 微分する\n' + (q.w === 0 ? '前に 出す 数は □' : '指数は □ に なる'); return [['▼ ' + (q.w === 0 ? '前に 出す 数は？' : '指数は？'), e], [xp(q.n) + ' を 微分する とき、\n' + (q.w === 0 ? 'x の 前に 出す 数を\n求めよ。' : '微分した あとの\nx の 指数を 求めよ。')], e]; }
+  if (m === 'bPow' || m === 'bOne') { const x = m === 'bOne' ? 'x' : xp(q.n), e = D(x) + ' ＝ □'; return [['▼ 微分すると？', e], ['関数 y ＝ ' + x + ' を\n微分せよ。'], e]; }
+  if (m === 'bGyaku') { const e = '微分すると ' + tm(q.n, q.n - 1) + ' に なるのは？'; return [['▼ もとの 式は？', e], ['微分すると ' + tm(q.n, q.n - 1) + ' に なる\n関数は どれか。'], e]; }
+  if (m === 'wConst') { const e = D(q.c) + ' ＝ □'; return [['▼ 定数を 微分すると？', e], ['関数 y ＝ ' + q.c + ' を\n微分せよ。'], e]; }
+  if (m === 'wLin') { const e = D(q.a + 'x') + ' ＝ □'; return [['▼ 微分すると？', e], ['関数 y ＝ ' + q.a + 'x を\n微分せよ。'], e]; }
   if (m === 'wCoef') {
     const f = tm(q.a, q.n);
-    if (!two) { const e = D(f) + ' ＝ ' + q.a + ' × □'; return [['▼ ① 係数は そのまま', e], ['関数 y ＝ ' + f + ' を 微分せよ。\nまず ' + D(f) + ' ＝ ' + q.a + ' × □ の □ を 求めよ。'], e]; }
-    const e = q.a + ' × ' + tm(q.n, q.n - 1) + ' ＝ □'; return [['▼ ② 掛けると？', D(f) + ' ＝ ' + e], [D(f) + ' ＝ ' + q.a + ' × ' + tm(q.n, q.n - 1) + ' を 計算せよ。'], e];
+    if (!two) { const e = D(f) + ' ＝ ' + q.a + ' × □'; return [['▼ ① 係数は そのまま', e], ['関数 y ＝ ' + f + ' を 微分せよ。\nまず ' + D(f) + ' ＝ ' + q.a + ' × □ の\n□ を 求めよ。'], e]; }
+    const e = q.a + ' × ' + tm(q.n, q.n - 1) + ' ＝ □'; return [['▼ ② 掛けると？', D(f) + ' ＝ ' + e], [D(f) + ' ＝ ' + q.a + ' × ' + tm(q.n, q.n - 1) + ' を\n計算せよ。'], e];
   }
-  if (m === 'wLast') { const t = q.kind === 'lin' ? q.a + 'x' : String(q.c), f = xp(q.n) + ' ＋ ' + t, e = D(f) + '\n＝ ' + tm(q.n, q.n - 1) + ' ＋ □'; return [['▼ 項ごとに 微分', e], ['関数 y ＝ ' + f + ' を 微分すると y′ ＝ ' + tm(q.n, q.n - 1) + ' ＋ □ と なる。□ を 求めよ。'], e]; }
-  if (m === 'wNeg') { const e = D(tm(-1, q.n)) + ' ＝ □'; return [['▼ 微分すると？', e], ['関数 y ＝ ' + tm(-1, q.n) + ' を 微分せよ。'], e]; }
+  if (m === 'wLast') { const t = q.kind === 'lin' ? q.a + 'x' : String(q.c), f = xp(q.n) + ' ＋ ' + t, e = D(f) + '\n＝ ' + tm(q.n, q.n - 1) + ' ＋ □'; return [['▼ 項ごとに 微分', e], ['関数 y ＝ ' + f + ' を\n微分すると\ny′ ＝ ' + tm(q.n, q.n - 1) + ' ＋ □ と なる。\n□ を 求めよ。'], e]; }
+  if (m === 'wNeg') { const e = D(tm(-1, q.n)) + ' ＝ □'; return [['▼ 微分すると？', e], ['関数 y ＝ ' + tm(-1, q.n) + ' を\n微分せよ。'], e]; }
   const der = (k, n) => FPX + ' ＝ ' + tm(k, n);
-  if (m === 'sSub' || m === 'sNeg') { const e = der(q.k, q.n) + ' の とき\n' + fp(q.a) + ' ＝ □'; return [['▼ 代入すると？', e], [der(q.k, q.n) + ' の とき、' + fp(q.a) + ' の 値を 求めよ。'], e]; }
-  if (m === 'sTan') { const e = der(q.k, q.n) + '\nx ＝ ' + q.a + ' の 点での\n接線の 傾きは □'; return [['▼ 接線の 傾きは？', e], [der(q.k, q.n) + ' の とき、曲線 y ＝ f(x) 上の x ＝ ' + q.a + ' の 点に おける 接線の 傾きを 求めよ。'], e]; }
+  if (m === 'sSub' || m === 'sNeg') { const e = der(q.k, q.n) + ' の とき\n' + fp(q.a) + ' ＝ □'; return [['▼ 代入すると？', e], [der(q.k, q.n) + ' の とき、\n' + fp(q.a) + ' の 値を 求めよ。'], e]; }
+  if (m === 'sTan') { const e = der(q.k, q.n) + '\nx ＝ ' + q.a + ' の 点での\n接線の 傾きは □'; return [['▼ 接線の 傾きは？', e], [der(q.k, q.n) + ' の とき、\n曲線 y ＝ f(x) 上の\nx ＝ ' + q.a + ' の 点に おける\n接線の 傾きを 求めよ。'], e]; }
   if (m === 'sKei') {
-    const f = 'f(x) ＝ ' + xp(q.n), ask = '曲線 y ＝ f(x) 上の x ＝ ' + q.a + ' の 点に おける 接線の 傾き';
-    if (!two) { const e = f + '\n' + FPX + ' ＝ □'; return [['▼ ① まず 微分する', e], [f + ' の とき、' + ask + 'を 求めよ。\nまず ' + FPX + ' を 求めよ。'], e]; }
-    const e = der(q.n, q.n - 1) + '\nx ＝ ' + q.a + ' での 接線の 傾き\n' + fp(q.a) + ' ＝ □'; return [['▼ ② x ＝ ' + q.a + ' を 代入', e], [der(q.n, q.n - 1) + ' より、' + ask + 'を 求めよ。'], e];
+    const f = 'f(x) ＝ ' + xp(q.n), ask = '曲線 y ＝ f(x) 上の\nx ＝ ' + q.a + ' の 点に おける\n接線の 傾き';
+    if (!two) { const e = f + '\n' + FPX + ' ＝ □'; return [['▼ ① まず 微分する', e], [f + ' の とき、\n' + ask + 'を 求めよ。\nまず ' + FPX + ' を 求めよ。'], e]; }
+    const e = der(q.n, q.n - 1) + '\nx ＝ ' + q.a + ' での 接線の 傾き\n' + fp(q.a) + ' ＝ □'; return [['▼ ② x ＝ ' + q.a + ' を 代入', e], [der(q.n, q.n - 1) + ' より、\n' + ask + 'を 求めよ。'], e];
   }
-  if (m === 'sZero') { const e = FPX + ' ＝ ' + q.k + 'x − ' + q.k * q.r + '\n傾きが 0 に なる x は □'; return [['▼ 接線の 傾きが 0 に なる x は？', e], [FPX + ' ＝ ' + q.k + 'x − ' + q.k * q.r + ' の とき、接線の 傾きが 0 に なる x の 値を 求めよ。'], e]; }
+  if (m === 'sZero') { const e = FPX + ' ＝ ' + q.k + 'x − ' + q.k * q.r + '\n傾きが 0 に なる x は □'; return [['▼ 接線の 傾きが 0 に なる x は？', e], [FPX + ' ＝ ' + q.k + 'x − ' + q.k * q.r + ' の とき、\n接線の 傾きが 0 に なる\nx の 値を 求めよ。'], e]; }
   throw new Error('texts: ' + m);
 }
 
@@ -1106,9 +1108,11 @@ function renderProblem() {
   const q = p(), el = $('problemExpr');
   $('problemLabel').innerHTML = mathHTML(q.label);
   const wrapIt = q.exam || q.long;
-  if (wrapIt) el.innerHTML = (q.exam ? q.display.split('\n').flatMap(examLines) : q.display.split(/(?<=。)|\n/).filter(x => x)).map(x => /^　/.test(x) ? '<span class="mline nw">' + mathHTML(NBOP(PUNC(x.replace(/^　/, '')))) + '</span>' : mathHTML(NBOP(PUNC(x)))).join('<br>');   // 式だけの 行は 大きく（日本語と 見た目の 大きさを そろえる）。式の 行は 途中で 折らず、入らなければ 小さく（11-16 先生）
+  if (q.exam) el.innerHTML = q.display.split('\n').map(x => '<span class="nw">' + mathHTML(NBOP(PUNC(x))) + '</span>').join('<br>');
+  else if (wrapIt) el.innerHTML = q.display.split(/(?<=。)|\n/).filter(x => x).map(x => mathHTML(NBOP(PUNC(x)))).join('<br>');   // 式だけの 行は 大きく（日本語と 見た目の 大きさを そろえる）。式の 行は 途中で 折らず、入らなければ 小さく（11-16 先生）
   else el.innerHTML = q.display.split(/(?<=。)|\n/).filter(x => x).map(x => '<span class="nw">' + mathHTML(NBOP(PUNC(x))) + '</span>').join('<br>');
   el.classList.toggle('exam', !!wrapIt);
+  el.classList.toggle('exl', !!q.exam && q.display.split('\n').length >= 3);
   el.classList.toggle('long', !wrapIt && Math.max(...q.display.split('\n').map(x => x.replace(/log_\{([^{}]*)\}/g, 'l$1').replace(/[_^{}|‹›]|\[\d+\]/g, '').length)) > 18);
   fitProblem();
 }
@@ -1116,6 +1120,7 @@ function fitProblem() {
   const el = $('problemExpr');
   el.querySelectorAll('.nw').forEach(nw => {
     nw.style.fontSize = ''; nw.style.whiteSpace = '';
+    if (el.classList.contains('exam')) return;   // 問題集の ことばは 行ごとに 小さく しない（下で 全体を そろえて 小さく）
     let size = parseFloat(getComputedStyle(nw).fontSize);
     while (nw.scrollWidth > el.clientWidth && size > 10) { size -= 1; nw.style.fontSize = size + 'px'; }
     if (nw.scrollWidth > el.clientWidth) nw.style.whiteSpace = 'normal';   // それでも 入らなければ 折り返す
